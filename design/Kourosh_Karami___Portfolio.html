@@ -1,0 +1,916 @@
+<!DOCTYPE html><html lang="en" dir="ltr" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kourosh Karami — Senior Product Designer &amp; Design Engineer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3ba179a4be3ed44e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B0B0D',
+        'on-surface': '#F5F5F7',
+        'on-surface-variant': '#8E8E93',
+        'surface-container-low': '#121216',
+        'surface-container': '#18181D',
+        'surface-container-high': '#202027',
+        'outline': '#2A2A32',
+        'outline-strong': '#3E3E4A',
+        'primary': '#F5F5F7',
+        'on-primary': '#0B0B0D',
+        'secondary': '#18181D',
+        'on-secondary': '#F5F5F7',
+        'accent-indigo': '#6366F1',
+        'on-accent-indigo': '#070707',
+        'accent-emerald': '#10B981',
+        'on-accent-emerald': '#052E1E',
+        'accent-amber': '#F59E0B',
+        'on-accent-amber': '#2B1900',
+        'accent-violet': '#8B5CF6',
+        'on-accent-violet': '#0F0F0F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '96px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'editorial': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Afacad Flux"', 'sans-serif'],
+        'body': ['"Afacad Flux"', 'sans-serif'],
+        'label': ['"Afacad Flux"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'editorial-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '600' }],
+        'editorial-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'slide-transition': '350ms',
+        'marquee-loop': '32000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'slide-transition': '0ms',
+        'marquee-loop': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'slide-transition': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'marquee-loop': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;600;700&amp;family=Playfair:ital,wght@0,600;1,600&amp;family=Source+Code+Pro:wght@500&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* RTL Persian typography override */
+    html[dir="rtl"] body,
+    html[dir="rtl"] .font-display,
+    html[dir="rtl"] .font-headline,
+    html[dir="rtl"] .font-title,
+    html[dir="rtl"] .font-body,
+    html[dir="rtl"] .font-label,
+    html[dir="rtl"] .font-editorial {
+      font-family: "Vazirmatn", sans-serif !important;
+      letter-spacing: 0 !important;
+    }
+    html[dir="rtl"] .font-editorial {
+      font-style: normal !important;
+    }
+
+    /* Kinetic Marquee */
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes marquee-scroll-rtl {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 32s linear infinite;
+    }
+    html[dir="rtl"] .marquee-track {
+      animation: marquee-scroll-rtl 32s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Slide transition */
+    .slide-enter {
+      animation: slide-fade-in 350ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes slide-fade-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none !important; }
+      .slide-enter { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-accent-indigo selection:text-on-surface overflow-x-hidden">
+
+  <!-- Subtle Dark Film Grain Overlay (SVG filter, no data URI) -->
+  <svg class="pointer-events-none fixed inset-0 z-0 h-full w-full opacity-5" aria-hidden="true">
+    <filter id="editorial-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+      <feColorMatrix type="saturate" values="0"></feColorMatrix>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#editorial-grain)"></rect>
+  </svg>
+
+  <div class="min-h-screen flex flex-col relative">
+
+    <!-- 1. STICKY MINIMAL HEADER -->
+    <header class="sticky top-0 z-40 border-b border-outline bg-surface/90">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg md:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="font-mono text-mono-sm uppercase text-on-surface tracking-widest hover:text-on-surface-variant transition-colors duration-state-change ease-state-change" data-i18n="brand">
+          KOUROSH KARAMI
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#work" class="font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-i18n="navWork">WORK</a>
+          <a href="#about" class="font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-i18n="navAbout">ABOUT</a>
+          <a href="#timeline" class="font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-i18n="navResume">RESUME</a>
+          <a href="#contact" class="font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-i18n="navContact">CONTACT</a>
+        </nav>
+
+        <!-- Language Toggle Pill (FA | EN) -->
+        <div class="inline-flex items-center p-gutter-xs rounded-full border border-outline bg-surface-container-low" role="group" aria-label="Language switcher">
+          <button id="lang-fa" type="button" onclick="setLanguage(&#39;fa&#39;)" class="px-gutter-md py-gutter-xs rounded-full font-mono text-mono-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" aria-pressed="false">
+            FA
+          </button>
+          <span class="text-outline-strong font-mono text-mono-sm select-none" aria-hidden="true">|</span>
+          <button id="lang-en" type="button" onclick="setLanguage(&#39;en&#39;)" class="px-gutter-md py-gutter-xs rounded-full font-mono text-mono-sm bg-primary text-on-primary transition-colors duration-state-change ease-state-change" aria-pressed="true">
+            EN
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 2. EDITORIAL HERO SECTION -->
+      <section id="about" class="pt-gutter-xl pb-section md:pt-section md:pb-section border-b border-outline">
+        <div class="max-w-[1280px] mx-auto px-gutter-lg md:px-page-margin">
+          <div class="max-w-5xl flex flex-col gap-gutter-lg">
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-block w-2 h-2 rounded-full bg-accent-emerald" aria-hidden="true"></span>
+              <span class="font-mono text-mono-sm uppercase text-on-surface-variant" data-i18n="heroEyebrow">
+                KOUROSHKARAMI.COM — 6+ YEARS EXPERIENCE
+              </span>
+            </div>
+
+            <h1 class="text-balance">
+              <span class="block font-editorial italic text-editorial-lg-mobile md:text-editorial-lg text-on-surface-variant mb-gutter-xs" data-i18n="heroCreative">
+                Creative
+              </span>
+              <span class="block font-display text-display-xl-mobile md:text-display-xl uppercase text-on-surface" data-i18n="heroTitle">
+                PRODUCT DESIGNER &amp; DESIGN ENGINEER
+              </span>
+            </h1>
+
+            <p class="font-body text-body-lg text-on-surface-variant max-w-2xl text-pretty" data-i18n="heroIntro">
+              Bridging product strategy and production-ready code with 6+ years in UI/UX and hands-on React, Vite &amp; Tailwind CSS.
+            </p>
+          </div>
+        </div>
+
+        <!-- Kinetic Marquee Strip of Skill Tags -->
+        <div class="mt-gutter-xl md:mt-section border-y border-outline bg-surface-container-low/60 py-gutter-md marquee-wrapper overflow-hidden" aria-label="Core skills">
+          <div id="marquee-track" class="marquee-track items-center gap-gutter-md">
+            <!-- Populated and duplicated via JS for seamless loop -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. FEATURED WORK (INTERACTIVE NUMBERED CASE STUDY SHOWCASE) -->
+      <section id="work" class="py-section border-b border-outline relative overflow-hidden">
+        <!-- Dynamic Ambient Accent Glow -->
+        <div id="ambient-glow" class="pointer-events-none absolute -top-24 end-0 w-[640px] h-[640px] rounded-full bg-accent-indigo/15 blur-3xl transition-colors duration-slide-transition ease-slide-transition" aria-hidden="true"></div>
+
+        <div class="max-w-[1280px] mx-auto px-gutter-lg md:px-page-margin relative z-10">
+
+          <!-- Showcase Top Meta Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-lg border-b border-outline mb-gutter-xl">
+            <div class="flex items-center gap-gutter-md">
+              <span id="cs-number" class="font-mono text-mono-sm uppercase text-on-surface tabular-nums">CASE STUDY 01</span>
+              <span class="text-outline-strong" aria-hidden="true">•</span>
+              <span id="cs-tags" class="font-mono text-mono-sm uppercase text-on-surface-variant">WEB • AI SAAS • PRODUCT MANAGEMENT</span>
+            </div>
+
+            <!-- Reading Time Badge (Component Kit: chip-with-icon) -->
+            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-outline bg-surface-container-low text-on-surface-variant font-mono text-mono-sm">
+              <span class="material-symbols-outlined text-label-lg text-on-surface" aria-hidden="true">auto_awesome</span>
+              <span id="cs-read-time" data-design-text-token="mono-sm">6 min Read</span>
+            </button>
+          </div>
+
+          <!-- Two-Column Case Study Grid -->
+          <div id="case-study-stage" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+            <!-- Left Column: Editorial Story & Controls -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <h2 id="cs-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+                  Varniko AI
+                </h2>
+                <p id="cs-desc" class="font-body text-body-lg text-on-surface-variant text-pretty">
+                  End-to-end product design, roadmap, and full React frontend implementation.
+                </p>
+              </div>
+
+              <!-- Key Metric Highlight -->
+              <div class="p-gutter-lg rounded-md border border-outline bg-surface-container-low flex flex-col gap-gutter-xs">
+                <span id="cs-metric-value" class="font-headline text-headline-md text-on-surface tabular-nums">
+                  +42% Faster Shipping
+                </span>
+                <span id="cs-metric-label" class="font-body text-body-md text-on-surface-variant">
+                  From PRD ideation to production React components in one unified workspace.
+                </span>
+              </div>
+
+              <!-- Primary & Secondary Actions (Component Kit: button-primary & button-with-icon) -->
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+                <button id="btn-view-case-study" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openCaseStudyModal()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span data-design-text-token="label-lg" data-i18n="viewCaseStudy">View Case Study</span>
+                </button>
+
+                <a id="cs-live-link" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="#work" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full border border-outline bg-surface-container-low text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-outline-strong hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">north_east</span>
+                  <span data-design-text-token="label-lg" data-i18n="liveWebsite">Live Website</span>
+                </a>
+              </div>
+
+              <!-- Oversized Back / Next Navigation Arrows (Component Kit: button-icon) -->
+              <div class="flex items-center justify-between pt-gutter-lg border-t border-outline mt-gutter-sm">
+                <div class="flex items-center gap-gutter-md">
+                  <button id="btn-prev" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="prevSlide()" aria-label="Previous case study" class="inline-flex items-center justify-center w-12 h-12 rounded-full border border-outline bg-surface-container-low text-on-surface transition-colors duration-state-change ease-state-change hover:border-outline-strong hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+                  </button>
+
+                  <button id="btn-next" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="nextSlide()" aria-label="Next case study" class="inline-flex items-center justify-center w-12 h-12 rounded-full border border-outline bg-surface-container-low text-on-surface transition-colors duration-state-change ease-state-change hover:border-outline-strong hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </button>
+                </div>
+
+                <!-- Slide Dots / Counter -->
+                <div class="flex items-center gap-gutter-sm">
+                  <span id="cs-counter" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">01 / 04</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: High-Contrast UI Mockup Preview Frame -->
+            <div class="lg:col-span-7">
+              <div id="cs-mockup-frame" class="rounded-lg border border-outline bg-surface-container p-gutter-md md:p-gutter-lg relative overflow-hidden">
+                <!-- Window Chrome -->
+                <div class="flex items-center justify-between pb-gutter-md mb-gutter-md border-b border-outline">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-outline-strong"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-outline-strong"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-outline-strong"></span>
+                  </div>
+                  <span id="mockup-url" class="font-mono text-mono-sm text-on-surface-variant">app.varniko.ai</span>
+                  <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">lock</span>
+                </div>
+
+                <!-- Dynamic Mockup Content Container -->
+                <div id="mockup-content" class="min-h-[340px]">
+                  <!-- Rendered by JS for each of the 4 case studies -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PROJECTS TIMELINE TABLE -->
+      <section id="timeline" class="py-section border-b border-outline">
+        <div class="max-w-[1280px] mx-auto px-gutter-lg md:px-page-margin">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-xl">
+            <div>
+              <span class="font-mono text-mono-sm uppercase text-on-surface-variant block mb-gutter-xs" data-i18n="timelineEyebrow">ARCHIVE &amp; SELECTED WORKS</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-i18n="timelineTitle">Projects Timeline</h2>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-i18n="timelineSpan">2023 — 2026</span>
+          </div>
+
+          <!-- Component Kit: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto">
+            <table class="w-full border-collapse text-start">
+              <thead>
+                <tr class="border-b border-outline">
+                  <th scope="col" class="py-gutter-md pe-gutter-md text-start font-mono text-mono-sm uppercase text-on-surface-variant">
+                    <span data-design-text-token="mono-sm" data-i18n="colProject">PROJECT</span>
+                  </th>
+                  <th scope="col" class="py-gutter-md px-gutter-md text-start font-mono text-mono-sm uppercase text-on-surface-variant">
+                    <span data-design-text-token="mono-sm" data-i18n="colYear">YEAR</span>
+                  </th>
+                  <th scope="col" class="py-gutter-md ps-gutter-md text-end font-mono text-mono-sm uppercase text-on-surface-variant">
+                    <span data-design-text-token="mono-sm" data-i18n="colType">TYPE</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="timeline-tbody" class="divide-y divide-outline">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. FOOTER CTA -->
+      <footer id="contact" class="py-section">
+        <div class="max-w-[1280px] mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-lg max-w-4xl">
+            <span class="font-mono text-mono-sm uppercase text-on-surface-variant" data-i18n="footerEyebrow">OPEN FOR SELECTIVE PRODUCT &amp; DESIGN ENGINEERING ROLES</span>
+            <h2 class="font-display text-display-xl-mobile md:text-display-xl uppercase text-on-surface text-balance" data-i18n="footerHeading">
+              INTERESTED IN WORKING TOGETHER?
+            </h2>
+            <div>
+              <a href="mailto:kouroshk.pv@gmail.com" class="group inline-flex items-center gap-gutter-md font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change border-b border-outline hover:border-on-surface pb-gutter-xs">
+                <span>kouroshk.pv@gmail.com</span>
+                <span class="material-symbols-outlined text-headline-md transition-transform duration-state-change ease-state-change group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true">north_east</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Bottom Bar -->
+          <div class="pt-gutter-xl mt-gutter-lg border-t border-outline flex flex-wrap items-center justify-between gap-gutter-lg">
+            <a href="#top" class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_upward</span>
+              <span data-i18n="backToTop">Back to top</span>
+            </a>
+
+            <div class="flex items-center gap-gutter-xl">
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="font-mono text-mono-sm uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                LINKEDIN
+              </a>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="font-mono text-mono-sm uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                GITHUB
+              </a>
+            </div>
+
+            <p class="font-mono text-mono-sm text-on-surface-variant" data-i18n="copyright">
+              © 2026 — Designed &amp; Developed by Kourosh Karami
+            </p>
+          </div>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Interactive Case Study Detail Modal (Hidden by default) -->
+  <div id="cs-modal" hidden class="fixed inset-0 z-50 bg-surface/85 flex items-center justify-center p-gutter-md md:p-gutter-xl" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-2xl rounded-lg border border-outline bg-surface-container p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-start justify-between gap-gutter-md border-b border-outline pb-gutter-md">
+        <div>
+          <span id="modal-num" class="font-mono text-mono-sm uppercase text-on-surface-variant block mb-gutter-xs">CASE STUDY 01</span>
+          <h3 id="modal-title" class="font-headline text-headline-md text-on-surface">Varniko AI</h3>
+        </div>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="closeCaseStudyModal()" aria-label="Close modal" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline bg-surface-container-low text-on-surface hover:border-outline-strong hover:bg-surface-container-high">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-md">
+        <p id="modal-summary" class="font-body text-body-lg text-on-surface-variant"></p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="p-gutter-md rounded-DEFAULT border border-outline bg-surface-container-low">
+            <span class="font-mono text-mono-sm uppercase text-on-surface-variant block mb-gutter-xs" data-i18n="modalRoleLabel">ROLE &amp; SCOPE</span>
+            <span id="modal-role" class="font-body text-body-md text-on-surface"></span>
+          </div>
+          <div class="p-gutter-md rounded-DEFAULT border border-outline bg-surface-container-low">
+            <span class="font-mono text-mono-sm uppercase text-on-surface-variant block mb-gutter-xs" data-i18n="modalOutcomeLabel">KEY OUTCOME</span>
+            <span id="modal-outcome" class="font-body text-body-md text-on-surface"></span>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end pt-gutter-sm">
+        <button type="button" onclick="closeCaseStudyModal()" class="px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg" data-i18n="modalClose">
+          Close Preview
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentLang = 'en';
+    let currentSlide = 0;
+
+    const i18n = {
+      en: {
+        brand: 'KOUROSH KARAMI',
+        navWork: 'WORK',
+        navAbout: 'ABOUT',
+        navResume: 'RESUME',
+        navContact: 'CONTACT',
+        heroEyebrow: 'KOUROSHKARAMI.COM — 6+ YEARS EXPERIENCE',
+        heroCreative: 'Creative',
+        heroTitle: 'PRODUCT DESIGNER & DESIGN ENGINEER',
+        heroIntro: 'Bridging product strategy and production-ready code with 6+ years in UI/UX and hands-on React, Vite & Tailwind CSS.',
+        viewCaseStudy: 'View Case Study',
+        liveWebsite: 'Live Website',
+        timelineEyebrow: 'ARCHIVE & SELECTED WORKS',
+        timelineTitle: 'Projects Timeline',
+        timelineSpan: '2023 — 2026',
+        colProject: 'PROJECT',
+        colYear: 'YEAR',
+        colType: 'TYPE',
+        footerEyebrow: 'OPEN FOR SELECTIVE PRODUCT & DESIGN ENGINEERING ROLES',
+        footerHeading: 'INTERESTED IN WORKING TOGETHER?',
+        backToTop: 'Back to top',
+        copyright: '© 2026 — Designed & Developed by Kourosh Karami',
+        modalRoleLabel: 'ROLE & SCOPE',
+        modalOutcomeLabel: 'KEY OUTCOME',
+        modalClose: 'Close Preview',
+        skills: [
+          'Product Design', 'User Research', 'Design Systems', 'UI/UX',
+          'Wireframing', 'Prototyping', 'React & Vite', 'Tailwind CSS',
+          'Information Architecture', 'User Flow'
+        ]
+      },
+      fa: {
+        brand: 'کوروش کرمی',
+        navWork: 'نمونه‌کارها',
+        navAbout: 'درباره من',
+        navResume: 'رزومه',
+        navContact: 'تماس',
+        heroEyebrow: 'KOUROSHKARAMI.COM — بیش از ۶ سال تجربه',
+        heroCreative: 'خلاقیت در',
+        heroTitle: 'طراح محصول و مهندس طراحی رابط',
+        heroIntro: 'پیوند استراتژی محصول و کدنویسی آماده تولید با بیش از ۶ سال تجربه UI/UX و تسلط عملی بر React، Vite و Tailwind CSS.',
+        viewCaseStudy: 'مشاهده مطالعه موردی',
+        liveWebsite: 'وب‌سایت زنده',
+        timelineEyebrow: 'آرشیو و پروژه‌های منتخب',
+        timelineTitle: 'جدول زمانی پروژه‌ها',
+        timelineSpan: '۲۰۲۳ — ۲۰۲۶',
+        colProject: 'پروژه',
+        colYear: 'سال',
+        colType: 'نوع',
+        footerEyebrow: 'آماده همکاری در پروژه‌های منتخب طراحی محصول و فرانت‌اند',
+        footerHeading: 'آماده همکاری با هم هستیم؟',
+        backToTop: 'بازگشت به بالا',
+        copyright: '© ۲۰۲۶ — طراحی و توسعه توسط کوروش کرمی',
+        modalRoleLabel: 'نقش و دامنه کار',
+        modalOutcomeLabel: 'دستاورد کلیدی',
+        modalClose: 'بستن پیش‌نمایش',
+        skills: [
+          'طراحی محصول', 'پژوهش کاربر', 'دیزاین سیستم', 'UI/UX',
+          'وایرفریمینگ', 'پروتوتایپینگ', 'React و Vite', 'Tailwind CSS',
+          'معماری اطلاعات', 'جریان کاربر'
+        ]
+      }
+    };
+
+    const caseStudies = [
+      {
+        num: '01',
+        glowClass: 'bg-accent-indigo/15',
+        url: 'app.varniko.ai',
+        en: {
+          tags: 'WEB • AI SAAS • PRODUCT MANAGEMENT',
+          readTime: '6 min Read',
+          title: 'Varniko AI',
+          desc: 'End-to-end product design, roadmap, and full React frontend implementation.',
+          metricValue: '+42% Faster Shipping',
+          metricLabel: 'From PRD ideation to production React components in one unified workspace.',
+          role: 'Lead Product Designer & Frontend Engineer (React, Vite, Tailwind)',
+          summary: 'Architected Varniko AI from zero to production: defined the product roadmap, built a token-driven Design System, and shipped the interactive React workspace.'
+        },
+        fa: {
+          tags: 'وب • هوش مصنوعی SAAS • مدیریت محصول',
+          readTime: '۶ دقیقه مطالعه',
+          title: 'Varniko AI',
+          desc: 'طراحی جامع محصول، تدوین نقشه راه و پیاده‌سازی کامل فرانت‌اند با React.',
+          metricValue: '۴۲٪ سرعت بیشتر در انتشار',
+          metricLabel: 'از ایده‌پردازی PRD تا کامپوننت‌های آماده تولید React در یک فضای کاری یکپارچه.',
+          role: 'طراح ارشد محصول و مهندس فرانت‌اند (React، Vite، Tailwind)',
+          summary: 'طراحی و توسعه Varniko AI از صفر تا تولید: تدوین نقشه راه محصول، ساخت دیزاین سیستم مبتنی بر توکن و پیاده‌سازی محیط کاربری تعاملی.'
+        },
+        renderMockup: () => `
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+            <div class="md:col-span-4 rounded-DEFAULT border border-outline bg-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-on-surface">
+                  <span class="w-2 h-2 rounded-full bg-accent-indigo" aria-hidden="true"></span>
+                  <span>ROADMAP</span>
+                </span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Q2</span>
+              </div>
+              <div class="p-gutter-sm rounded-sm bg-surface-container border border-outline">
+                <div class="font-label text-label-lg text-on-surface">AI Spec Engine</div>
+                <div class="font-mono text-mono-sm text-on-surface-variant mt-gutter-xs">In Progress • 84%</div>
+              </div>
+              <div class="p-gutter-sm rounded-sm bg-surface-container border border-outline">
+                <div class="font-label text-label-lg text-on-surface">React Codegen</div>
+                <div class="font-mono text-mono-sm text-accent-emerald mt-gutter-xs">Shipped</div>
+              </div>
+              <div class="p-gutter-sm rounded-sm bg-surface-container border border-outline">
+                <div class="font-label text-label-lg text-on-surface">Token Sync</div>
+                <div class="font-mono text-mono-sm text-on-surface-variant mt-gutter-xs">Queued</div>
+              </div>
+            </div>
+            <div class="md:col-span-8 rounded-DEFAULT border border-outline bg-surface-container-low p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-outline pb-gutter-sm">
+                <span class="font-title text-title-md text-on-surface">Prompt-to-UI Workspace</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-accent-indigo text-on-accent-indigo font-mono text-mono-sm">v2.4 LIVE</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-sm">
+                <div class="p-gutter-sm rounded-sm border border-outline bg-surface">
+                  <div class="font-mono text-mono-sm text-on-surface-variant">VELOCITY</div>
+                  <div class="font-headline text-headline-md text-on-surface tabular-nums mt-gutter-xs">+42%</div>
+                </div>
+                <div class="p-gutter-sm rounded-sm border border-outline bg-surface">
+                  <div class="font-mono text-mono-sm text-on-surface-variant">COMPONENTS</div>
+                  <div class="font-headline text-headline-md text-on-surface tabular-nums mt-gutter-xs">128</div>
+                </div>
+                <div class="p-gutter-sm rounded-sm border border-outline bg-surface">
+                  <div class="font-mono text-mono-sm text-on-surface-variant">BUILD TIME</div>
+                  <div class="font-headline text-headline-md text-on-surface tabular-nums mt-gutter-xs">1.4s</div>
+                </div>
+              </div>
+              <div class="h-24 rounded-sm border border-outline bg-surface p-gutter-sm flex items-end gap-gutter-xs">
+                <div class="flex-1 bg-accent-indigo/30 rounded-sm h-8"></div>
+                <div class="flex-1 bg-accent-indigo/50 rounded-sm h-12"></div>
+                <div class="flex-1 bg-accent-indigo/70 rounded-sm h-10"></div>
+                <div class="flex-1 bg-accent-indigo/80 rounded-sm h-16"></div>
+                <div class="flex-1 bg-accent-indigo rounded-sm h-20"></div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: '02',
+        glowClass: 'bg-accent-emerald/15',
+        url: 'desk.tradersmaverick.es',
+        en: {
+          tags: 'WEB • FINTECH • SPAIN',
+          readTime: '7 min Read',
+          title: 'TradersMaverick',
+          desc: 'Zero-to-one product and trading interface design for an international Spanish team.',
+          metricValue: '0→1 Launch in 10 Weeks',
+          metricLabel: 'High-density order execution & risk analytics interface built for active traders.',
+          role: 'Senior Product Designer (Remote, Spain)',
+          summary: 'Designed a zero-to-one multi-asset trading desk with real-time order books, instant position sizing, and distraction-free dark mode ergonomics.'
+        },
+        fa: {
+          tags: 'وب • فین‌تک • اسپانیا',
+          readTime: '۷ دقیقه مطالعه',
+          title: 'TradersMaverick',
+          desc: 'طراحی محصول از صفر تا یک و رابط معاملاتی برای یک تیم بین‌المللی در اسپانیا.',
+          metricValue: 'انتشار از صفر تا یک در ۱۰ هفته',
+          metricLabel: 'رابط اجرای سریع سفارش‌ها و تحلیل ریسک برای معامله‌گران حرفه‌ای.',
+          role: 'طراح ارشد محصول (همکاری ریموت با تیم اسپانیا)',
+          summary: 'طراحی پلتفرم معاملاتی چنددارایی با دفتر سفارش لحظه‌ای، محاسبه سریع حجم معامله و ارگونومی دارک‌مود بدون حواس‌پرتی.'
+        },
+        renderMockup: () => `
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+            <div class="md:col-span-8 rounded-DEFAULT border border-outline bg-surface-container-low p-gutter-md flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-title text-title-md text-on-surface">BTC / EUR</span>
+                  <span class="font-mono text-mono-sm text-accent-emerald tabular-nums">+3.84%</span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">€89,420.50</span>
+              </div>
+              <div class="h-36 rounded-sm border border-outline bg-surface p-gutter-md flex items-end gap-gutter-sm">
+                <div class="flex-1 bg-accent-emerald/40 rounded-sm h-14"></div>
+                <div class="flex-1 bg-outline-strong rounded-sm h-10"></div>
+                <div class="flex-1 bg-accent-emerald/60 rounded-sm h-20"></div>
+                <div class="flex-1 bg-accent-emerald/80 rounded-sm h-24"></div>
+                <div class="flex-1 bg-outline-strong rounded-sm h-16"></div>
+                <div class="flex-1 bg-accent-emerald rounded-sm h-28"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <div class="p-gutter-sm rounded-sm bg-accent-emerald text-on-accent-emerald text-center font-label text-label-lg">BUY LONG</div>
+                <div class="p-gutter-sm rounded-sm border border-outline bg-surface text-on-surface text-center font-label text-label-lg">SELL SHORT</div>
+              </div>
+            </div>
+            <div class="md:col-span-4 rounded-DEFAULT border border-outline bg-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-on-surface-variant">ORDER BOOK</span>
+              <div class="flex justify-between font-mono text-mono-sm text-accent-emerald tabular-nums"><span>89,425</span><span>0.42</span></div>
+              <div class="flex justify-between font-mono text-mono-sm text-accent-emerald tabular-nums"><span>89,420</span><span>1.18</span></div>
+              <div class="border-y border-outline py-gutter-xs flex justify-between font-mono text-mono-sm text-on-surface tabular-nums"><span>SPREAD</span><span>0.01%</span></div>
+              <div class="flex justify-between font-mono text-mono-sm text-on-surface-variant tabular-nums"><span>89,410</span><span>0.85</span></div>
+              <div class="flex justify-between font-mono text-mono-sm text-on-surface-variant tabular-nums"><span>89,405</span><span>2.10</span></div>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: '03',
+        glowClass: 'bg-accent-amber/15',
+        url: 'portal.newmaaw.com',
+        en: {
+          tags: 'WEB • UX AUDIT • PERSONA MODELING',
+          readTime: '5 min Read',
+          title: 'Newmaaw',
+          desc: 'UX redesign and persona modeling for 45–70 y/o livestock industry operators.',
+          metricValue: '68% Task Completion Lift',
+          metricLabel: 'High-contrast typography & simplified field workflows tailored for senior operators.',
+          role: 'Lead UX Researcher & Product Designer',
+          summary: 'Conducted field interviews and persona modeling for 45–70 y/o livestock managers, eliminating nested menus and boosting daily log completion by 68%.'
+        },
+        fa: {
+          tags: 'وب • ممیزی UX • مدلسازی پرسونا',
+          readTime: '۵ دقیقه مطالعه',
+          title: 'Newmaaw',
+          desc: 'بازطراحی تجربه کاربری و مدلسازی پرسونا برای بهره‌برداران ۴۵ تا ۷۰ ساله صنعت دامپروری.',
+          metricValue: '۶۸٪ بهبود نرخ تکمیل کارها',
+          metricLabel: 'تایپوگرافی پرکنتراست و جریان‌های کاری ساده متناسب با کاربران باسابقه.',
+          role: 'پژوهشگر ارشد UX و طراح محصول',
+          summary: 'انجام مصاحبه‌های میدانی و مدلسازی پرسونا برای مدیران ۴۵ تا ۷۰ ساله دامپروری، حذف منوهای تودرتو و افزایش ۶۸ درصدی ثبت گزارش‌های روزانه.'
+        },
+        renderMockup: () => `
+          <div class="flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <div class="p-gutter-md rounded-DEFAULT border border-outline bg-surface-container-low">
+                <span class="font-mono text-mono-sm text-on-surface-variant">HERD STATUS</span>
+                <div class="font-headline text-headline-md text-on-surface tabular-nums mt-gutter-xs">1,240</div>
+                <span class="font-mono text-mono-sm text-accent-amber">98.4% Healthy</span>
+              </div>
+              <div class="p-gutter-md rounded-DEFAULT border border-outline bg-surface-container-low">
+                <span class="font-mono text-mono-sm text-on-surface-variant">DAILY FEED</span>
+                <div class="font-headline text-headline-md text-on-surface tabular-nums mt-gutter-xs">4.8 Tons</div>
+                <span class="font-mono text-mono-sm text-on-surface-variant">On Schedule</span>
+              </div>
+              <div class="p-gutter-md rounded-DEFAULT border border-outline bg-surface-container-low">
+                <span class="font-mono text-mono-sm text-on-surface-variant">ALERTS</span>
+                <div class="font-headline text-headline-md text-accent-amber tabular-nums mt-gutter-xs">2 Active</div>
+                <span class="font-mono text-mono-sm text-on-surface-variant">Barn B4</span>
+              </div>
+            </div>
+            <div class="rounded-DEFAULT border border-outline bg-surface-container-low p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+              <div>
+                <div class="font-title text-title-md text-on-surface">Morning Inspection Checklist</div>
+                <div class="font-body text-body-md text-on-surface-variant">Large tap targets &amp; clear status contrast for field tablets</div>
+              </div>
+              <span class="px-gutter-md py-gutter-sm rounded-full bg-accent-amber text-on-accent-amber font-label text-label-lg">Log Check</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: '04',
+        glowClass: 'bg-accent-violet/15',
+        url: 'studio.xtudio.ai',
+        en: {
+          tags: 'WEB • AI MEDIA • PRODUCT DESIGN',
+          readTime: '6 min Read',
+          title: 'Xtudio AI',
+          desc: 'Workspace and workflow redesign for an AI media generation web app.',
+          metricValue: '3.2x Faster Generation Loop',
+          metricLabel: 'Unified prompt composer, model parameters, and real-time render gallery.',
+          role: 'Senior Product Designer',
+          summary: 'Redesigned Xtudio AI’s fragmented modal workflow into a fluid dark-room canvas with instant parameter presets and non-blocking render queues.'
+        },
+        fa: {
+          tags: 'وب • رسانه هوش مصنوعی • طراحی محصول',
+          readTime: '۶ دقیقه مطالعه',
+          title: 'Xtudio AI',
+          desc: 'بازطراحی محیط کار و جریان تولید محتوا برای یک وب‌اپلیکیشن تولید رسانه با هوش مصنوعی.',
+          metricValue: '۳.۲ برابر چرخه تولید سریع‌تر',
+          metricLabel: 'یکپارچه‌سازی پرامپت‌نویس، تنظیمات مدل و گالری رندر لحظه‌ای.',
+          role: 'طراح ارشد محصول',
+          summary: 'بازطراحی جریان پراکنده مودال‌های Xtudio AI به یک بوم کاری یکپارچه با پیش‌تنظیم‌های فوری و صف رندر غیرمسدودکننده.'
+        },
+        renderMockup: () => `
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+            <div class="md:col-span-5 rounded-DEFAULT border border-outline bg-surface-container-low p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-on-surface">PROMPT COMPOSER</span>
+                <div class="p-gutter-sm rounded-sm border border-outline bg-surface font-body text-body-md text-on-surface-variant">
+                  Editorial dark portrait, rim lighting, 85mm lens...
+                </div>
+                <div class="flex gap-gutter-xs flex-wrap">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full border border-outline bg-surface font-mono text-mono-sm text-on-surface">16:9</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full border border-outline bg-surface font-mono text-mono-sm text-on-surface">RAW</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full border border-outline bg-surface font-mono text-mono-sm text-on-surface">v4.2</span>
+                </div>
+              </div>
+              <div class="p-gutter-sm rounded-full bg-accent-violet text-on-accent-violet text-center font-label text-label-lg">
+                Generate 4x
+              </div>
+            </div>
+            <div class="md:col-span-7 grid grid-cols-2 gap-gutter-sm">
+              <div class="h-32 rounded-DEFAULT border border-outline bg-surface-container-high flex items-end p-gutter-sm">
+                <span class="font-mono text-mono-sm text-on-surface-variant">SEED #8841</span>
+              </div>
+              <div class="h-32 rounded-DEFAULT border border-accent-violet bg-surface-container-high flex items-end p-gutter-sm">
+                <span class="font-mono text-mono-sm text-on-surface">SELECTED</span>
+              </div>
+              <div class="h-32 rounded-DEFAULT border border-outline bg-surface-container-low flex items-end p-gutter-sm">
+                <span class="font-mono text-mono-sm text-on-surface-variant">SEED #8843</span>
+              </div>
+              <div class="h-32 rounded-DEFAULT border border-outline bg-surface-container-low flex items-end p-gutter-sm">
+                <span class="font-mono text-mono-sm text-on-surface-variant">RENDERING 72%</span>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    const timelineRows = [
+      { name: 'Varniko AI', year: '2026', typeEn: 'Case Study', typeFa: 'مطالعه موردی', slideIndex: 0 },
+      { name: 'TradersMaverick', year: '2026', typeEn: 'Case Study', typeFa: 'مطالعه موردی', slideIndex: 1 },
+      { name: 'Newmaaw', year: '2025–2026', typeEn: 'Case Study', typeFa: 'مطالعه موردی', slideIndex: 2 },
+      { name: 'Xtudio AI', year: '2025–2026', typeEn: 'Case Study', typeFa: 'مطالعه موردی', slideIndex: 3 },
+      { name: 'Ravirex', year: '2025', typeEn: 'Website Live', typeFa: 'وب‌سایت زنده', slideIndex: null },
+      { name: 'Joorabchian Group', year: '2025', typeEn: 'Website Live', typeFa: 'وب‌سایت زنده', slideIndex: null },
+      { name: 'Arkacoin', year: '2023–2025', typeEn: 'View Gallery', typeFa: 'مشاهده گالری', slideIndex: null }
+    ];
+
+    function renderMarquee() {
+      const track = document.getElementById('marquee-track');
+      const skills = i18n[currentLang].skills;
+      const fullList = [...skills, ...skills];
+      track.innerHTML = fullList.map((skill) => `
+        <span
+          data-component-id="chip-action"
+          data-component-type="chip"
+          data-component-variant="action"
+          class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full border border-outline bg-surface text-on-surface font-mono text-mono-sm whitespace-nowrap"
+        >
+          <span class="w-1.5 h-1.5 rounded-full bg-on-surface-variant" aria-hidden="true"></span>
+          <span data-design-text-token="mono-sm">${skill}</span>
+        </span>
+      `).join('');
+    }
+
+    function renderSlide(animate = true) {
+      const cs = caseStudies[currentSlide];
+      const copy = cs[currentLang];
+      const stage = document.getElementById('case-study-stage');
+      const glow = document.getElementById('ambient-glow');
+
+      glow.className = `pointer-events-none absolute -top-24 end-0 w-[640px] h-[640px] rounded-full ${cs.glowClass} blur-3xl transition-colors duration-slide-transition ease-slide-transition`;
+
+      if (animate) {
+        stage.classList.remove('slide-enter');
+        void stage.offsetWidth;
+        stage.classList.add('slide-enter');
+      }
+
+      document.getElementById('cs-number').textContent = currentLang === 'fa' ? `مطالعه موردی ${cs.num}` : `CASE STUDY ${cs.num}`;
+      document.getElementById('cs-tags').textContent = copy.tags;
+      document.getElementById('cs-read-time').textContent = copy.readTime;
+      document.getElementById('cs-title').textContent = copy.title;
+      document.getElementById('cs-desc').textContent = copy.desc;
+      document.getElementById('cs-metric-value').textContent = copy.metricValue;
+      document.getElementById('cs-metric-label').textContent = copy.metricLabel;
+      document.getElementById('cs-counter').textContent = `${cs.num} / 04`;
+      document.getElementById('mockup-url').textContent = cs.url;
+      document.getElementById('mockup-content').innerHTML = cs.renderMockup();
+    }
+
+    function renderTimeline() {
+      const tbody = document.getElementById('timeline-tbody');
+      tbody.innerHTML = timelineRows.map((row) => {
+        const typeLabel = currentLang === 'fa' ? row.typeFa : row.typeEn;
+        const clickAttr = row.slideIndex !== null ? `onclick="jumpToCaseStudy(${row.slideIndex})"` : '';
+        const cursorClass = row.slideIndex !== null ? 'cursor-pointer' : '';
+        return `
+          <tr ${clickAttr} class="group ${cursorClass} transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
+            <td class="py-gutter-lg pe-gutter-md font-title text-title-md text-on-surface group-hover:translate-x-1 transition-transform duration-state-change ease-state-change">
+              <span data-design-text-token="title-md">${row.name}</span>
+            </td>
+            <td class="py-gutter-lg px-gutter-md font-mono text-mono-sm text-on-surface-variant tabular-nums">
+              <span data-design-text-token="mono-sm">${row.year}</span>
+            </td>
+            <td class="py-gutter-lg ps-gutter-md text-end font-label text-label-lg text-on-surface-variant group-hover:text-on-surface">
+              <span class="inline-flex items-center justify-end gap-gutter-xs">
+                <span data-design-text-token="label-lg">${typeLabel}</span>
+                <span class="material-symbols-outlined text-body-md opacity-0 group-hover:opacity-100 transition-opacity duration-state-change ease-state-change" aria-hidden="true">north_east</span>
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % caseStudies.length;
+      renderSlide(true);
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + caseStudies.length) % caseStudies.length;
+      renderSlide(true);
+    }
+
+    function jumpToCaseStudy(index) {
+      currentSlide = index;
+      renderSlide(true);
+      document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openCaseStudyModal() {
+      const cs = caseStudies[currentSlide];
+      const copy = cs[currentLang];
+      document.getElementById('modal-num').textContent = currentLang === 'fa' ? `مطالعه موردی ${cs.num}` : `CASE STUDY ${cs.num}`;
+      document.getElementById('modal-title').textContent = copy.title;
+      document.getElementById('modal-summary').textContent = copy.summary;
+      document.getElementById('modal-role').textContent = copy.role;
+      document.getElementById('modal-outcome').textContent = copy.metricValue;
+      document.getElementById('cs-modal').hidden = false;
+    }
+
+    function closeCaseStudyModal() {
+      document.getElementById('cs-modal').hidden = true;
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const html = document.documentElement;
+      html.lang = lang;
+      html.dir = lang === 'fa' ? 'rtl' : 'ltr';
+
+      const btnFa = document.getElementById('lang-fa');
+      const btnEn = document.getElementById('lang-en');
+      if (lang === 'fa') {
+        btnFa.className = 'px-gutter-md py-gutter-xs rounded-full font-mono text-mono-sm bg-primary text-on-primary transition-colors duration-state-change ease-state-change';
+        btnFa.setAttribute('aria-pressed', 'true');
+        btnEn.className = 'px-gutter-md py-gutter-xs rounded-full font-mono text-mono-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change';
+        btnEn.setAttribute('aria-pressed', 'false');
+      } else {
+        btnEn.className = 'px-gutter-md py-gutter-xs rounded-full font-mono text-mono-sm bg-primary text-on-primary transition-colors duration-state-change ease-state-change';
+        btnEn.setAttribute('aria-pressed', 'true');
+        btnFa.className = 'px-gutter-md py-gutter-xs rounded-full font-mono text-mono-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change';
+        btnFa.setAttribute('aria-pressed', 'false');
+      }
+
+      const dict = i18n[lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      renderMarquee();
+      renderSlide(false);
+      renderTimeline();
+    }
+
+    // Initial render
+    renderMarquee();
+    renderSlide(false);
+    renderTimeline();
+  </script>
+
+
+</body></html>
