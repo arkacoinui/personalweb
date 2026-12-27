@@ -44,25 +44,28 @@ export const BioSkillsSection: React.FC<BioSkillsSectionProps> = ({
   };
 
   return (
-    <section id="about" className="py-16 md:py-24">
-      <div className="max-w-[1040px] mx-auto px-5 md:px-10 flex flex-col items-center gap-12 md:gap-16">
+    <section id="about" className="py-16 md:py-24 overflow-visible">
+      <div className="max-w-[1040px] mx-auto px-5 md:px-10 flex flex-col items-center gap-12 md:gap-16 overflow-visible">
         {/* Iconic Illustrated Inline Bio Statement */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.72, ease: EDITORIAL_EASE }}
-          className="text-center will-change-transform"
+          className="text-center overflow-visible will-change-transform"
         >
           <p
-            className={`font-sans font-medium text-ink text-balance ${
+            className={`font-sans font-medium text-ink text-balance overflow-visible ${
               isFa
                 ? 'text-[22px] sm:text-[29px] md:text-[36px] leading-[1.82]'
                 : 'text-[26px] sm:text-[34px] md:text-[42px] leading-[1.42] tracking-[-0.025em]'
             }`}
           >
             <span>{t.bioHi}</span>{' '}
-            <span className="inline-flex items-center justify-center align-middle mx-1.5 -mt-1.5 w-11 h-11 sm:w-14 sm:h-14 rounded-full overflow-hidden border border-ink shadow-xs bg-cream-muted">
+            <span
+              data-cursor="interactive"
+              className="relative inline-flex items-center justify-center align-middle mx-1.5 -mt-1.5 w-11 h-11 sm:w-14 sm:h-14 rounded-full overflow-hidden border border-ink shadow-xs bg-cream-muted cursor-pointer transition-all duration-500 ease-out hover:scale-125 hover:z-50 hover:shadow-2xl hover:brightness-105 will-change-transform"
+            >
               {avatarLoaded ? (
                 <img
                   src={AVATAR_SRC}

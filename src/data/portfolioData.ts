@@ -64,6 +64,8 @@ export interface TranslationDict {
   copyrightLineTwo: string;
   linkedinLabel: string;
   githubLabel: string;
+  telegramLabel: string;
+  instagramLabel: string;
   modalRoleLabel: string;
   modalOutcomeLabel: string;
   modalHighlightsLabel: string;
@@ -136,6 +138,8 @@ export const i18n: Record<Language, TranslationDict> = {
     copyrightLineTwo: 'Designed & Developed by Kourosh Karami',
     linkedinLabel: 'LINKEDIN',
     githubLabel: 'GITHUB',
+    telegramLabel: 'TELEGRAM',
+    instagramLabel: 'INSTAGRAM',
     modalRoleLabel: 'ROLE & SCOPE',
     modalOutcomeLabel: 'KEY OUTCOME',
     modalHighlightsLabel: 'DELIVERABLES & FOCUS',
@@ -207,6 +211,8 @@ export const i18n: Record<Language, TranslationDict> = {
     copyrightLineTwo: 'طراحی و توسعه توسط کورش کرمی',
     linkedinLabel: 'لینکدین',
     githubLabel: 'گیت‌هاب',
+    telegramLabel: 'تلگرام',
+    instagramLabel: 'اینستاگرام',
     modalRoleLabel: 'نقش و دامنه کار',
     modalOutcomeLabel: 'نتیجه کلیدی',
     modalHighlightsLabel: 'خروجی‌ها و تمرکز پروژه',

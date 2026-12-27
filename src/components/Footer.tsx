@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { ArrowUp, Check, Copy } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react';
 import { Language, TranslationDict } from '../data/portfolioData';
 
 interface FooterProps {
@@ -8,7 +8,7 @@ interface FooterProps {
   t: TranslationDict;
 }
 
-const CONTACT_EMAIL = 'kouroshk.pv@gmail.com';
+const CONTACT_EMAIL = 'contact@kouroshkarami.com';
 const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export const Footer: React.FC<FooterProps> = ({ lang, t }) => {
@@ -112,6 +112,49 @@ export const Footer: React.FC<FooterProps> = ({ lang, t }) => {
                   <Copy className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 )}
               </motion.button>
+            </div>
+
+            {/* Minimal Direct Social Links Row */}
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-3">
+              <a
+                href="https://t.me/kouroshk97"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="interactive"
+                className={`group inline-flex items-center gap-1 text-ink-muted hover:text-tangerine transition-colors duration-150 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink ${
+                  isFa
+                    ? 'text-sm font-medium'
+                    : 'font-mono text-xs font-semibold uppercase tracking-[0.1em]'
+                }`}
+              >
+                <span>{t.telegramLabel}</span>
+                <ArrowUpRight
+                  className="w-3.5 h-3.5 shrink-0 opacity-70 group-hover:opacity-100 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100"
+                  aria-hidden="true"
+                />
+              </a>
+
+              <span className="text-ink/25 select-none" aria-hidden="true">
+                ·
+              </span>
+
+              <a
+                href="https://instagram.com/__kourosh.k97__"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="interactive"
+                className={`group inline-flex items-center gap-1 text-ink-muted hover:text-tangerine transition-colors duration-150 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink ${
+                  isFa
+                    ? 'text-sm font-medium'
+                    : 'font-mono text-xs font-semibold uppercase tracking-[0.1em]'
+                }`}
+              >
+                <span>{t.instagramLabel}</span>
+                <ArrowUpRight
+                  className="w-3.5 h-3.5 shrink-0 opacity-70 group-hover:opacity-100 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100"
+                  aria-hidden="true"
+                />
+              </a>
             </div>
           </motion.div>
         </div>
