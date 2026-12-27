@@ -56,8 +56,8 @@ export interface TranslationDict {
   colProject: string;
   colYear: string;
   colType: string;
-  footerLineOne: string;
-  footerLineTwo: string;
+  footerHeadline: string;
+  footerSubtext: string;
   contactMeLabel: string;
   backToTop: string;
   copyrightLineOne: string;
@@ -127,8 +127,9 @@ export const i18n: Record<Language, TranslationDict> = {
     colProject: 'PROJECTS',
     colYear: 'YEAR',
     colType: 'TYPE',
-    footerLineOne: 'INTERESTED IN',
-    footerLineTwo: 'WORKING TOGETHER?',
+    footerHeadline: 'Let’s build something meaningful together.',
+    footerSubtext:
+      'Available for senior product design roles, design engineering collaborations, and select freelance projects.',
     contactMeLabel: 'Contact me:',
     backToTop: 'Back to top',
     copyrightLineOne: '© 2026 - All Rights Reserved',
@@ -197,8 +198,9 @@ export const i18n: Record<Language, TranslationDict> = {
     colProject: 'پروژه‌ها',
     colYear: 'سال',
     colType: 'نوع',
-    footerLineOne: 'علاقه‌مند به همکاری',
-    footerLineTwo: 'در پروژه بعدی هستید؟',
+    footerHeadline: 'بیایید محصولی ماندگار و اثرگذار بسازیم.',
+    footerSubtext:
+      'آماده همکاری برای موقعیت‌های ارشد طراحی محصول، مهندسی طراحی و پروژه‌های منتخب فریلنسری.',
     contactMeLabel: 'راه‌های ارتباطی:',
     backToTop: 'بازگشت به بالا',
     copyrightLineOne: '© ۲۰۲۶ — تمامی حقوق محفوظ است',

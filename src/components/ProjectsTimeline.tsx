@@ -61,11 +61,17 @@ export const ProjectsTimeline: React.FC<ProjectsTimelineProps> = ({
   return (
     <section id="timeline" className="py-16 md:py-24 border-t border-ink/10">
       <div className="max-w-[1180px] mx-auto px-5 md:px-10">
-        <div className="mb-10 md:mb-12 overflow-hidden py-1">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 'some' }}
+          className="mb-10 md:mb-12 overflow-hidden py-1"
+        >
           <motion.h2
-            initial={{ y: '105%', opacity: 0 }}
-            whileInView={{ y: '0%', opacity: 1 }}
-            viewport={{ once: true, amount: 'some' }}
+            variants={{
+              hidden: { y: '60%', opacity: 0 },
+              visible: { y: '0%', opacity: 1 },
+            }}
             transition={{ duration: 0.72, ease: EDITORIAL_EASE }}
             className={`font-display font-bold text-ink will-change-transform ${
               isFa
@@ -75,7 +81,7 @@ export const ProjectsTimeline: React.FC<ProjectsTimelineProps> = ({
           >
             {t.timelineTitle}
           </motion.h2>
-        </div>
+        </motion.div>
 
         <div
           className="w-full"

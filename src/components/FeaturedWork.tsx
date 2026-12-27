@@ -302,11 +302,17 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({
       <div className="max-w-[1360px] mx-auto px-5 md:px-10">
         {/* Oversized Monumental "Featured Work" Heading */}
         <div className="mb-10 md:mb-14 flex flex-wrap items-end justify-between gap-4">
-          <div className="overflow-hidden py-1">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 'some' }}
+            className="overflow-hidden py-1"
+          >
             <motion.h2
-              initial={{ y: '105%', opacity: 0 }}
-              whileInView={{ y: '0%', opacity: 1 }}
-              viewport={{ once: true, amount: 'some' }}
+              variants={{
+                hidden: { y: '60%', opacity: 0 },
+                visible: { y: '0%', opacity: 1 },
+              }}
               transition={{ duration: 0.78, ease: EDITORIAL_EASE }}
               className={`font-display font-bold text-ink text-balance will-change-transform ${
                 isFa
@@ -316,7 +322,7 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({
             >
               {t.featuredWorkTitle}
             </motion.h2>
-          </div>
+          </motion.div>
 
           {selectedSkillLabel && (
             <motion.button

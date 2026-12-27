@@ -122,11 +122,17 @@ export const BioSkillsSection: React.FC<BioSkillsSectionProps> = ({
 
         {/* "with my skills in:" + Tactile Interactive Skills Cluster */}
         <div className="w-full flex flex-col items-center gap-6">
-          <div className="overflow-hidden">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 'some' }}
+            className="overflow-hidden"
+          >
             <motion.h2
-              initial={{ y: '100%', opacity: 0 }}
-              whileInView={{ y: '0%', opacity: 1 }}
-              viewport={{ once: true, amount: 'some' }}
+              variants={{
+                hidden: { y: '60%', opacity: 0 },
+                visible: { y: '0%', opacity: 1 },
+              }}
               transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
               className={`text-ink-muted text-center will-change-transform ${
                 isFa
@@ -136,7 +142,7 @@ export const BioSkillsSection: React.FC<BioSkillsSectionProps> = ({
             >
               {t.skillsLead}
             </motion.h2>
-          </div>
+          </motion.div>
 
           <div
             className="flex flex-wrap items-center justify-center gap-3 md:gap-3.5 max-w-4xl"

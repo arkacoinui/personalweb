@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef, useState } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { ArrowUp, Check, Copy } from 'lucide-react';
 import { Language, TranslationDict } from '../data/portfolioData';
 
@@ -13,6 +13,8 @@ const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export const Footer: React.FC<FooterProps> = ({ lang, t }) => {
   const [copied, setCopied] = useState(false);
+  const ctaRef = useRef<HTMLDivElement | null>(null);
+  const isInView = useInView(ctaRef, { once: true, amount: 0.1 });
   const isFa = lang === 'fa';
 
   const handleCopy = async () => {
@@ -28,45 +30,56 @@ export const Footer: React.FC<FooterProps> = ({ lang, t }) => {
   return (
     <footer id="contact" className="pt-20 pb-12 md:pt-28 md:pb-14 border-t border-ink/10">
       <div className="max-w-[1360px] mx-auto px-5 md:px-10 flex flex-col gap-16 md:gap-20">
-        {/* Monumental Centered CTA Block */}
-        <div className="flex flex-col items-center text-center gap-6">
-          <h2
-            className={`font-display font-extrabold text-ink text-balance ${
+        {/* Monumental Centered Editorial CTA Block */}
+        <div
+          ref={ctaRef}
+          className="flex flex-col items-center text-center gap-6 md:gap-7 max-w-4xl mx-auto"
+        >
+          {/* Main Headline */}
+          <div className="overflow-hidden py-1">
+            <motion.h2
+              initial={{ y: '48%', opacity: 0 }}
+              animate={isInView ? { y: '0%', opacity: 1 } : { y: '48%', opacity: 0 }}
+              transition={{ duration: 0.72, ease: EDITORIAL_EASE }}
+              className={`font-display font-extrabold text-ink text-balance will-change-transform ${
+                isFa
+                  ? 'text-[34px] sm:text-[48px] md:text-[62px] leading-[1.3]'
+                  : 'text-[40px] sm:text-[58px] md:text-[74px] leading-[1.04] tracking-[-0.04em]'
+              }`}
+            >
+              {t.footerHeadline}
+            </motion.h2>
+          </div>
+
+          {/* Signature Orange Editorial Accent Divider */}
+          <motion.div
+            initial={{ scaleX: 0, opacity: 0 }}
+            animate={isInView ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0 }}
+            transition={{ duration: 0.6, delay: 0.14, ease: EDITORIAL_EASE }}
+            className="w-16 h-[3px] rounded-full bg-tangerine origin-center will-change-transform"
+            aria-hidden="true"
+          />
+
+          {/* Short Muted Editorial Subtext */}
+          <motion.p
+            initial={{ y: 16, opacity: 0 }}
+            animate={isInView ? { y: 0, opacity: 1 } : { y: 16, opacity: 0 }}
+            transition={{ duration: 0.65, delay: 0.2, ease: EDITORIAL_EASE }}
+            className={`text-ink-muted text-balance max-w-2xl will-change-transform ${
               isFa
-                ? 'text-[36px] sm:text-[52px] md:text-[68px] leading-[1.28]'
-                : 'uppercase text-[42px] sm:text-[64px] md:text-[88px] leading-[0.9] tracking-[-0.06em]'
+                ? 'text-base sm:text-lg leading-[1.85]'
+                : 'text-base sm:text-lg md:text-[19px] leading-relaxed'
             }`}
           >
-            <span className="block overflow-hidden py-0.5">
-              <motion.span
-                initial={{ y: '108%' }}
-                whileInView={{ y: '0%' }}
-                viewport={{ once: true, amount: 'some' }}
-                transition={{ duration: 0.72, ease: EDITORIAL_EASE }}
-                className="block will-change-transform"
-              >
-                {t.footerLineOne}
-              </motion.span>
-            </span>
-            <span className="block overflow-hidden py-0.5">
-              <motion.span
-                initial={{ y: '108%' }}
-                whileInView={{ y: '0%' }}
-                viewport={{ once: true, amount: 'some' }}
-                transition={{ duration: 0.72, delay: 0.1, ease: EDITORIAL_EASE }}
-                className="block will-change-transform"
-              >
-                {t.footerLineTwo}
-              </motion.span>
-            </span>
-          </h2>
+            {t.footerSubtext}
+          </motion.p>
 
+          {/* Contact Email Block */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.65, delay: 0.18, ease: EDITORIAL_EASE }}
-            className="flex flex-col items-center gap-3 mt-2"
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+            transition={{ duration: 0.65, delay: 0.28, ease: EDITORIAL_EASE }}
+            className="flex flex-col items-center gap-3 mt-2 will-change-transform"
           >
             <span
               className={
