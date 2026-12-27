@@ -141,7 +141,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, t }) => {
 
           <div className="flex items-center gap-6">
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/kouroshk"
               target="_blank"
               rel="noopener noreferrer"
               className={`text-xs font-semibold text-ink hover:text-tangerine transition-colors duration-150 whitespace-nowrap ${
