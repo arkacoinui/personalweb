@@ -1,14 +1,44 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { ArchiveProjectDetail, Language, TimelineRow, TranslationDict } from '../data/portfolioData';
+
+const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 interface ProjectsTimelineProps {
   lang: Language;
   t: TranslationDict;
   rows: TimelineRow[];
-  onSelectCaseStudy: (slideIndex: number) => void;
+  onSelectCaseStudy: (caseStudyIndex: number) => void;
   onSelectArchive: (archive: ArchiveProjectDetail) => void;
 }
+
+const KineticDiagonalArrow: React.FC<{ isHovered: boolean; isExternal: boolean }> = ({
+  isHovered,
+  isExternal,
+}) => (
+  <span
+    className="relative inline-flex items-center justify-center w-4 h-4 overflow-hidden shrink-0"
+    aria-hidden="true"
+  >
+    <ArrowUpRight
+      className={`w-4 h-4 rtl:-scale-x-100 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        isExternal ? 'opacity-75' : 'opacity-55'
+      } ${
+        isHovered
+          ? 'translate-x-4 rtl:-translate-x-4 -translate-y-4 opacity-0'
+          : 'translate-x-0 translate-y-0'
+      }`}
+    />
+    <ArrowUpRight
+      className={`w-4 h-4 rtl:-scale-x-100 absolute inset-0 text-tangerine transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        isHovered
+          ? 'translate-x-0 translate-y-0 opacity-100'
+          : '-translate-x-4 rtl:translate-x-4 translate-y-4 opacity-0'
+      }`}
+    />
+  </span>
+);
 
 export const ProjectsTimeline: React.FC<ProjectsTimelineProps> = ({
   lang,
@@ -17,92 +47,158 @@ export const ProjectsTimeline: React.FC<ProjectsTimelineProps> = ({
   onSelectCaseStudy,
   onSelectArchive,
 }) => {
+  const [hoveredRowId, setHoveredRowId] = useState<string | null>(null);
+  const isFa = lang === 'fa';
+
   const handleRowClick = (row: TimelineRow) => {
-    if (row.slideIndex !== null) {
-      onSelectCaseStudy(row.slideIndex);
+    if (row.caseStudyIndex !== null) {
+      onSelectCaseStudy(row.caseStudyIndex);
     } else if (row.archiveDetail) {
       onSelectArchive(row.archiveDetail);
     }
   };
 
   return (
-    <section id="timeline" className="py-section border-b border-outline">
-      <div className="max-w-[1280px] mx-auto px-gutter-lg md:px-page-margin">
-        <div className="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-xl">
-          <div>
-            <span className="font-mono text-mono-sm uppercase text-on-surface-variant block mb-gutter-xs">
-              {t.timelineEyebrow}
-            </span>
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
-              {t.timelineTitle}
-            </h2>
-          </div>
-          <span className="font-mono text-mono-sm text-on-surface-variant tabular-nums">
-            {t.timelineSpan}
-          </span>
+    <section id="timeline" className="py-16 md:py-24 border-t border-ink/10">
+      <div className="max-w-[1180px] mx-auto px-5 md:px-10">
+        <div className="mb-10 md:mb-12 overflow-hidden py-1">
+          <motion.h2
+            initial={{ y: '105%', opacity: 0 }}
+            whileInView={{ y: '0%', opacity: 1 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.72, ease: EDITORIAL_EASE }}
+            className={`font-display font-bold text-ink will-change-transform ${
+              isFa
+                ? 'text-[38px] sm:text-[50px] md:text-[58px] leading-[1.2]'
+                : 'text-[44px] sm:text-[58px] md:text-[68px] leading-none tracking-[-0.04em]'
+            }`}
+          >
+            {t.timelineTitle}
+          </motion.h2>
         </div>
 
-        <div className="w-full overflow-x-auto">
-          <table className="w-full border-collapse text-start">
-            <thead>
-              <tr className="border-b border-outline">
-                <th
-                  scope="col"
-                  className="py-gutter-md pe-gutter-md text-start font-mono text-mono-sm uppercase text-on-surface-variant"
+        <div
+          className="w-full"
+          role="table"
+          aria-label={t.timelineTitle}
+          onMouseLeave={() => setHoveredRowId(null)}
+        >
+          {/* Header Row */}
+          <div role="rowgroup">
+            <div
+              role="row"
+              className="grid grid-cols-[minmax(0,1.4fr)_auto_auto] sm:grid-cols-[minmax(0,1.6fr)_minmax(0,0.8fr)_minmax(0,0.9fr)] items-center border-b border-ink px-2 sm:px-3"
+            >
+              <div
+                role="columnheader"
+                className={`py-4 pe-4 text-start font-semibold text-ink-muted ${
+                  isFa ? 'text-xs' : 'font-mono text-xs uppercase tracking-[0.08em]'
+                }`}
+              >
+                {t.colProject}
+              </div>
+              <div
+                role="columnheader"
+                className={`py-4 px-3 sm:px-4 text-start font-semibold text-ink-muted ${
+                  isFa ? 'text-xs' : 'font-mono text-xs uppercase tracking-[0.08em]'
+                }`}
+              >
+                {t.colYear}
+              </div>
+              <div
+                role="columnheader"
+                className={`py-4 ps-3 sm:ps-4 text-end font-semibold text-ink-muted ${
+                  isFa ? 'text-xs' : 'font-mono text-xs uppercase tracking-[0.08em]'
+                }`}
+              >
+                {t.colType}
+              </div>
+            </div>
+          </div>
+
+          {/* Interactive Timeline Rows with Magnetic Sliding Hover Highlight */}
+          <div role="rowgroup" className="divide-y divide-ink/15">
+            {rows.map((row, idx) => {
+              const typeLabel = isFa ? row.typeFa : row.typeEn;
+              const yearLabel = isFa ? row.yearFa : row.year;
+              const isHovered = hoveredRowId === row.id;
+
+              return (
+                <motion.div
+                  key={row.id}
+                  role="row"
+                  tabIndex={0}
+                  data-cursor="interactive"
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 'some' }}
+                  transition={{
+                    duration: 0.55,
+                    delay: idx * 0.045,
+                    ease: EDITORIAL_EASE,
+                  }}
+                  onMouseEnter={() => setHoveredRowId(row.id)}
+                  onFocus={() => setHoveredRowId(row.id)}
+                  onBlur={() => setHoveredRowId((curr) => (curr === row.id ? null : curr))}
+                  onClick={() => handleRowClick(row)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleRowClick(row);
+                    }
+                  }}
+                  className="group relative grid grid-cols-[minmax(0,1.4fr)_auto_auto] sm:grid-cols-[minmax(0,1.6fr)_minmax(0,0.8fr)_minmax(0,0.9fr)] items-center cursor-pointer px-2 sm:px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink rounded-xl"
                 >
-                  {t.colProject}
-                </th>
-                <th
-                  scope="col"
-                  className="py-gutter-md px-gutter-md text-start font-mono text-mono-sm uppercase text-on-surface-variant"
-                >
-                  {t.colYear}
-                </th>
-                <th
-                  scope="col"
-                  className="py-gutter-md ps-gutter-md text-end font-mono text-mono-sm uppercase text-on-surface-variant"
-                >
-                  {t.colType}
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-outline">
-              {rows.map((row) => {
-                const typeLabel = lang === 'fa' ? row.typeFa : row.typeEn;
-                return (
-                  <tr
-                    key={row.id}
-                    tabIndex={0}
-                    role="button"
-                    onClick={() => handleRowClick(row)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        handleRowClick(row);
-                      }
-                    }}
-                    className="group cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                  {/* Magnetic Gliding Background Highlight */}
+                  {isHovered && (
+                    <motion.span
+                      layoutId="timeline-hover-backdrop"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      className="absolute inset-0 -z-0 rounded-xl bg-butter/45 border border-ink/10 pointer-events-none"
+                      aria-hidden="true"
+                    />
+                  )}
+
+                  <div
+                    role="cell"
+                    className="relative z-10 py-5 sm:py-6 pe-4 font-display text-lg sm:text-xl font-semibold text-ink transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2 rtl:group-hover:-translate-x-2"
                   >
-                    <td className="py-gutter-lg pe-gutter-md font-title text-title-md text-on-surface group-hover:translate-x-1 transition-transform duration-state-change ease-state-change">
-                      {row.name}
-                    </td>
-                    <td className="py-gutter-lg px-gutter-md font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap">
-                      {row.year}
-                    </td>
-                    <td className="py-gutter-lg ps-gutter-md text-end font-label text-label-lg text-on-surface-variant group-hover:text-on-surface whitespace-nowrap">
-                      <span className="inline-flex items-center justify-end gap-gutter-xs">
+                    {row.name}
+                  </div>
+
+                  <div
+                    role="cell"
+                    className="relative z-10 py-5 sm:py-6 px-3 sm:px-4 font-mono text-sm text-ink-muted tabular-nums whitespace-nowrap transition-colors duration-150 group-hover:text-ink"
+                  >
+                    {yearLabel}
+                  </div>
+
+                  <div
+                    role="cell"
+                    className="relative z-10 py-5 sm:py-6 ps-3 sm:ps-4 text-end text-sm font-semibold text-ink-muted group-hover:text-tangerine whitespace-nowrap transition-colors duration-150"
+                  >
+                    {row.liveUrl ? (
+                      <a
+                        href={row.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center justify-end gap-1.5 hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink rounded-sm"
+                      >
                         <span>{typeLabel}</span>
-                        <ArrowUpRight
-                          className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity duration-state-change ease-state-change shrink-0"
-                          aria-hidden="true"
-                        />
+                        <KineticDiagonalArrow isHovered={isHovered} isExternal={true} />
+                      </a>
+                    ) : (
+                      <span className="inline-flex items-center justify-end gap-1.5">
+                        <span>{typeLabel}</span>
+                        <KineticDiagonalArrow isHovered={isHovered} isExternal={false} />
                       </span>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                    )}
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

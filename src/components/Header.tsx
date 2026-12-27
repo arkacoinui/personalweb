@@ -9,45 +9,57 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({ lang, t, onLanguageChange }) => {
   return (
-    <header className="sticky top-0 z-40 border-b border-outline bg-surface/90 backdrop-blur-md">
-      <div className="max-w-[1280px] mx-auto px-gutter-lg md:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+    <header className="sticky top-0 z-40 border-b border-ink/10 bg-cream/90 backdrop-blur-md">
+      <div className="max-w-[1360px] mx-auto px-5 md:px-10 h-16 md:h-20 flex items-center justify-between gap-8">
+        {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#top"
-          className="font-mono text-mono-sm uppercase text-on-surface tracking-widest hover:text-on-surface-variant transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          className={`font-display font-bold text-ink hover:text-tangerine transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink ${
+            lang === 'fa'
+              ? 'text-base md:text-[17px]'
+              : 'text-sm md:text-[15px] uppercase tracking-[0.06em]'
+          }`}
         >
           {t.brand}
         </a>
 
-        <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-gutter-xl">
+        {/* Zone 2: Clean single-line navigation links */}
+        <nav
+          aria-label="Primary Navigation"
+          className={`hidden md:flex items-center gap-8 font-medium text-ink-muted ${
+            lang === 'fa' ? 'text-[15px]' : 'text-[13px] tracking-[0.08em] uppercase'
+          }`}
+        >
           <a
             href="#work"
-            className="font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0"
+            className="hover:text-ink transition-colors duration-150 whitespace-nowrap shrink-0"
           >
             {t.navWork}
           </a>
           <a
             href="#about"
-            className="font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0"
+            className="hover:text-ink transition-colors duration-150 whitespace-nowrap shrink-0"
           >
             {t.navAbout}
           </a>
           <a
             href="#timeline"
-            className="font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0"
+            className="hover:text-ink transition-colors duration-150 whitespace-nowrap shrink-0"
           >
             {t.navResume}
           </a>
           <a
             href="#contact"
-            className="font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0"
+            className="hover:text-ink transition-colors duration-150 whitespace-nowrap shrink-0"
           >
             {t.navContact}
           </a>
         </nav>
 
-        {/* Language Toggle Pill (FA | EN) */}
+        {/* Zone 3: Primary Action — Bilingual Language Switcher */}
         <div
-          className="inline-flex items-center p-gutter-xs rounded-full border border-outline bg-surface-container-low shrink-0"
+          dir="ltr"
+          className="inline-flex items-center p-1 rounded-full border border-ink/20 bg-cream-card shrink-0"
           role="group"
           aria-label="Language switcher"
         >
@@ -55,28 +67,18 @@ export const Header: React.FC<HeaderProps> = ({ lang, t, onLanguageChange }) => 
             type="button"
             onClick={() => onLanguageChange('fa')}
             aria-pressed={lang === 'fa'}
-            className={`px-gutter-md py-gutter-xs rounded-full font-mono text-mono-sm transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-              lang === 'fa'
-                ? 'bg-primary text-on-primary'
-                : 'text-on-surface-variant hover:text-on-surface'
+            className={`px-3 py-1 rounded-full font-mono text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+              lang === 'fa' ? 'bg-ink text-cream' : 'text-ink-muted hover:text-ink'
             }`}
           >
             FA
           </button>
-          <span
-            className="text-outline-strong font-mono text-mono-sm select-none px-0.5"
-            aria-hidden="true"
-          >
-            |
-          </span>
           <button
             type="button"
             onClick={() => onLanguageChange('en')}
             aria-pressed={lang === 'en'}
-            className={`px-gutter-md py-gutter-xs rounded-full font-mono text-mono-sm transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-              lang === 'en'
-                ? 'bg-primary text-on-primary'
-                : 'text-on-surface-variant hover:text-on-surface'
+            className={`px-3 py-1 rounded-full font-mono text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+              lang === 'en' ? 'bg-ink text-cream' : 'text-ink-muted hover:text-ink'
             }`}
           >
             EN

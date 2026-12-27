@@ -1,155 +1,99 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Colors */
-  --color-surface: #0b0b0d;
-  --color-on-surface: #f5f5f7;
-  --color-on-surface-variant: #8e8e93;
-  --color-surface-container-low: #121216;
-  --color-surface-container: #18181d;
-  --color-surface-container-high: #202027;
-  --color-outline: #2a2a32;
-  --color-outline-strong: #3e3e4a;
-  --color-primary: #f5f5f7;
-  --color-on-primary: #0b0b0d;
-  --color-secondary: #18181d;
-  --color-on-secondary: #f5f5f7;
-  --color-accent-indigo: #6366f1;
-  --color-on-accent-indigo: #070707;
-  --color-accent-emerald: #10b981;
-  --color-on-accent-emerald: #052e1e;
-  --color-accent-amber: #f59e0b;
-  --color-on-accent-amber: #2b1900;
-  --color-accent-violet: #8b5cf6;
-  --color-on-accent-violet: #0f0f0f;
+  /* Core Warm Cream & Stark Ink Palette (matching whyramachandran.design) */
+  --color-cream: #fffcf3;
+  --color-cream-card: #fcfaf8;
+  --color-cream-muted: #f5f2e8;
+  --color-ink: #030309;
+  --color-ink-soft: #1b1b22;
+  --color-ink-muted: #5a5a66;
+  --color-ink-subtle: #767684;
 
-  /* Border radii */
-  --radius-sm: 6px;
-  --radius-default: 12px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-full: 9999px;
+  /* Signature Editorial Accents */
+  --color-tangerine: #fd601a;
+  --color-violet: #9342fc;
+  --color-emerald: #3cb04c;
+  --color-butter: #f7e6a2;
+  --color-mint: #dff4e4;
+  --color-apricot: #fce6cd;
+  --color-lavender: #eae0ff;
 
-  /* Spacing tokens */
-  --spacing-gutter-xs: 4px;
-  --spacing-gutter-sm: 8px;
-  --spacing-gutter-md: 16px;
-  --spacing-gutter-lg: 24px;
-  --spacing-gutter-xl: 32px;
-  --spacing-section: 96px;
-  --spacing-page-margin: 48px;
+  /* Dark UI Mockup Frame Tokens (for high-contrast product screenshots inside cards) */
+  --color-stage-dark: #0e0e13;
+  --color-stage-panel: #16161d;
+  --color-stage-border: #2a2a35;
 
   /* Typography */
-  --font-display: "Afacad Flux", sans-serif;
-  --font-editorial: "Playfair", serif;
-  --font-headline: "Afacad Flux", sans-serif;
-  --font-title: "Afacad Flux", sans-serif;
-  --font-body: "Afacad Flux", sans-serif;
-  --font-label: "Afacad Flux", sans-serif;
-  --font-mono: "Source Code Pro", monospace;
-
-  --text-display-xl: 72px;
-  --text-display-xl--line-height: 76px;
-  --text-display-xl--letter-spacing: -1.5px;
-  --text-display-xl--font-weight: 700;
-
-  --text-display-xl-mobile: 32px;
-  --text-display-xl-mobile--line-height: 36px;
-  --text-display-xl-mobile--letter-spacing: -0.5px;
-  --text-display-xl-mobile--font-weight: 700;
-
-  --text-editorial-lg: 56px;
-  --text-editorial-lg--line-height: 62px;
-  --text-editorial-lg--letter-spacing: -1px;
-  --text-editorial-lg--font-weight: 600;
-
-  --text-editorial-lg-mobile: 30px;
-  --text-editorial-lg-mobile--line-height: 36px;
-  --text-editorial-lg-mobile--letter-spacing: -0.5px;
-  --text-editorial-lg-mobile--font-weight: 600;
-
-  --text-headline-lg: 40px;
-  --text-headline-lg--line-height: 46px;
-  --text-headline-lg--letter-spacing: -0.75px;
-  --text-headline-lg--font-weight: 700;
-
-  --text-headline-lg-mobile: 28px;
-  --text-headline-lg-mobile--line-height: 34px;
-  --text-headline-lg-mobile--letter-spacing: -0.5px;
-  --text-headline-lg-mobile--font-weight: 700;
-
-  --text-headline-md: 28px;
-  --text-headline-md--line-height: 34px;
-  --text-headline-md--letter-spacing: -0.25px;
-  --text-headline-md--font-weight: 600;
-
-  --text-title-md: 20px;
-  --text-title-md--line-height: 28px;
-  --text-title-md--letter-spacing: 0px;
-  --text-title-md--font-weight: 600;
-
-  --text-body-lg: 18px;
-  --text-body-lg--line-height: 28px;
-  --text-body-lg--letter-spacing: 0px;
-  --text-body-lg--font-weight: 400;
-
-  --text-body-md: 16px;
-  --text-body-md--line-height: 24px;
-  --text-body-md--letter-spacing: 0px;
-  --text-body-md--font-weight: 400;
-
-  --text-label-lg: 14px;
-  --text-label-lg--line-height: 20px;
-  --text-label-lg--letter-spacing: 0.5px;
-  --text-label-lg--font-weight: 600;
-
-  --text-mono-sm: 12px;
-  --text-mono-sm--line-height: 16px;
-  --text-mono-sm--letter-spacing: 1.2px;
-  --text-mono-sm--font-weight: 500;
-
-  /* Transition timings */
-  --transition-duration-state-change: 180ms;
-  --transition-duration-slide-transition: 350ms;
-  --transition-duration-marquee-loop: 32000ms;
-
-  --ease-state-change: ease-out;
-  --ease-slide-transition: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-marquee-loop: linear;
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
 }
 
 @layer base {
   html {
-    background-color: var(--color-surface);
-    color: var(--color-on-surface);
-    font-family: var(--font-body);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
   }
 
-  /* Match Tailwind v3 rounded-DEFAULT semantics */
-  .rounded-DEFAULT {
-    border-radius: 12px;
+  @media (pointer: fine) and (min-width: 768px) {
+    html.has-custom-cursor,
+    html.has-custom-cursor * {
+      cursor: none !important;
+    }
   }
 
-  /* Persian RTL typography overrides */
-  html[dir="rtl"] body,
-  html[dir="rtl"] .font-display,
-  html[dir="rtl"] .font-headline,
-  html[dir="rtl"] .font-title,
-  html[dir="rtl"] .font-body,
-  html[dir="rtl"] .font-label,
-  html[dir="rtl"] .font-editorial {
+  /* Utility for inline Persian text even when the page is in English mode */
+  .font-fa {
     font-family: "Vazirmatn", sans-serif !important;
     letter-spacing: 0 !important;
   }
 
-  html[dir="rtl"] .font-editorial {
+  /* Persian RTL typography overrides — apply Vazirmatn everywhere except explicit LTR blocks */
+  html[dir="rtl"],
+  html[dir="rtl"] body,
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] h4,
+  html[dir="rtl"] p,
+  html[dir="rtl"] a,
+  html[dir="rtl"] button,
+  html[dir="rtl"] span,
+  html[dir="rtl"] li,
+  html[dir="rtl"] th,
+  html[dir="rtl"] td,
+  html[dir="rtl"] .font-display,
+  html[dir="rtl"] .font-sans,
+  html[dir="rtl"] .font-serif,
+  html[dir="rtl"] .font-mono {
+    font-family: "Vazirmatn", sans-serif !important;
+    letter-spacing: 0 !important;
+    font-feature-settings: "ss01" 1;
+  }
+
+  /* Preserve Latin monospace font inside explicit LTR technical frames (URLs, code previews, email) */
+  html[dir="rtl"] [dir="ltr"] .font-mono,
+  html[dir="rtl"] .font-mono[dir="ltr"] {
+    font-family: "IBM Plex Mono", monospace !important;
+    font-feature-settings: normal;
+  }
+
+  html[dir="rtl"] [dir="ltr"] .font-sans,
+  html[dir="rtl"] [dir="ltr"] .font-display {
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    font-feature-settings: normal;
+  }
+
+  html[dir="rtl"] .font-serif {
     font-style: normal !important;
   }
 }
 
-/* Kinetic Marquee */
-@keyframes marquee-scroll {
+/* Marquee animations */
+@keyframes marquee-ltr {
   0% {
     transform: translateX(0);
   }
@@ -158,7 +102,7 @@
   }
 }
 
-@keyframes marquee-scroll-rtl {
+@keyframes marquee-rtl {
   0% {
     transform: translateX(0);
   }
@@ -170,42 +114,68 @@
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 32s linear infinite;
+  animation: marquee-ltr 28s linear infinite;
+}
+
+.marquee-track-fast {
+  display: flex;
+  width: max-content;
+  animation: marquee-ltr 16s linear infinite;
 }
 
 html[dir="rtl"] .marquee-track {
-  animation: marquee-scroll-rtl 32s linear infinite;
+  animation: marquee-rtl 28s linear infinite;
 }
 
-.marquee-wrapper:hover .marquee-track {
+html[dir="rtl"] .marquee-track-fast {
+  animation: marquee-rtl 16s linear infinite;
+}
+
+.marquee-pause:hover .marquee-track,
+.marquee-pause:hover .marquee-track-fast {
   animation-play-state: paused;
 }
 
-/* Slide transition */
-.slide-enter {
-  animation: slide-fade-in 350ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+/* Sound wave bars animation */
+@keyframes eq-pulse {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
 }
 
-@keyframes slide-fade-in {
+.eq-bar-1 {
+  animation: eq-pulse 0.65s ease-in-out infinite;
+}
+.eq-bar-2 {
+  animation: eq-pulse 0.5s ease-in-out 0.15s infinite;
+}
+.eq-bar-3 {
+  animation: eq-pulse 0.72s ease-in-out 0.3s infinite;
+}
+
+/* Slow ambient star spin */
+@keyframes slow-spin {
   from {
-    opacity: 0;
-    transform: translateY(8px);
+    transform: rotate(0deg);
   }
   to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: rotate(360deg);
   }
+}
+
+.star-spin {
+  animation: slow-spin 18s linear infinite;
 }
 
 /* Modal entrance */
-.modal-enter {
-  animation: modal-fade-in 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes modal-fade-in {
+@keyframes modal-pop {
   from {
     opacity: 0;
-    transform: translateY(6px) scale(0.99);
+    transform: translateY(8px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -213,21 +183,18 @@ html[dir="rtl"] .marquee-track {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none !important;
-  }
-  .slide-enter,
-  .modal-enter {
-    animation: none !important;
-  }
+.modal-enter {
+  animation: modal-pop 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@layer utilities {
-  .duration-state-change {
-    transition-duration: 180ms;
-  }
-  .duration-slide-transition {
-    transition-duration: 350ms;
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .marquee-track-fast,
+  .star-spin,
+  .eq-bar-1,
+  .eq-bar-2,
+  .eq-bar-3,
+  .modal-enter {
+    animation: none !important;
   }
 }
